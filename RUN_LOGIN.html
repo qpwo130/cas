@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشغيل صفحة تسجيل الدخول - بنك الاسكان العماني </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .button {
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .feature {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps {
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .step {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 صفحة تسجيل الدخول جاهزة للتشغيل!</h1>
+
+        <div class="instructions">
+            <h2>📋 تعليمات التشغيل</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <h3>الطريقة الأولى: الفتح المباشر</h3>
+                    <p>انقر نقراً مزدوجاً على ملف <code>login.html</code> لفتحه مباشرة في المتصفح</p>
+                </div>
+
+                <div class="step">
+                    <h3>الطريقة الثانية: خادم محلي</h3>
+                    <p>افتح الطرفية وشغل الأمر التالي:</p>
+                    <div class="code">python3 -m http.server 8000</div>
+                    <p>ثم اذهب إلى: <a href="http://localhost:8000/login.html" class="button">فتح الصفحة</a></p>
+                </div>
+
+                <div class="step">
+                    <h3>الطريقة الثالثة: Node.js</h3>
+                    <p>إذا كان لديك Node.js مثبت:</p>
+                    <div class="code">npx http-server -p 8000</div>
+                    <p>ثم اذهب إلى: <a href="http://localhost:8000/login.html" class="button">فتح الصفحة</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ الميزات المتوفرة</h2>
+
+            <div class="feature">
+                <span>🎨</span>
+                <span>تصميم احترافي بألوان بنك مسقط</span>
+            </div>
+
+            <div class="feature">
+                <span>📱</span>
+                <span>متجاوب لجميع الأجهزة والشاشات</span>
+            </div>
+
+            <div class="feature">
+                <span>🌐</span>
+                <span>دعم كامل للغة العربية (RTL)</span>
+            </div>
+
+            <div class="feature">
+                <span>🔒</span>
+                <span>التحقق من صحة البيانات في الوقت الفعلي</span>
+            </div>
+
+            <div class="feature">
+                <span>👁️</span>
+                <span>إظهار/إخفاء كلمة المرور</span>
+            </div>
+
+            <div class="feature">
+                <span>💾</span>
+                <span>تذكر المستخدم (اختياري)</span>
+            </div>
+
+            <div class="feature">
+                <span>⚡</span>
+                <span>تأثيرات التحميل والرسوم المتحركة</span>
+            </div>
+
+            <div class="feature">
+                <span>🚨</span>
+                <span>رسائل خطأ واضحة ومفيدة</span>
+            </div>
+
+            <div class="feature">
+                <span>⌨️</span>
+                <span>اختصارات لوحة المفاتيح</span>
+            </div>
+
+            <div class="feature">
+                <span>♿</span>
+                <span>دعم إمكانية الوصول (Accessibility)</span>
+            </div>
+
+            <div class="feature">
+                <span>👤</span>
+                <span>إنشاء حساب جديد مباشرة في الصفحة</span>
+            </div>
+
+            <div class="feature">
+                <span>📝</span>
+                <span>نموذج تسجيل متكامل مع التحقق الفوري</span>
+            </div>
+
+            <div class="feature">
+                <span>🔄</span>
+                <span>التبديل السلس بين تسجيل الدخول والتسجيل</span>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>🧪 اختبار الصفحة</h2>
+            <p>جرب البيانات التالية لاختبار تسجيل الدخول:</p>
+
+            <div class="code">
+                البريد الإلكتروني: admin@bankmuscat.com<br>
+                كلمة المرور: SecurePass123
+            </div>
+
+            <p>أو جرب:</p>
+            <div class="code">
+                البريد الإلكتروني: user@bankmuscat.com<br>
+                كلمة المرور: Password123
+            </div>
+
+            <p>لاختبار إنشاء حساب جديد، جرب البيانات التالية:</p>
+            <div class="code">
+                الاسم الأول: أحمد<br>
+                الاسم الأخير: محمد<br>
+                رقم الهاتف: +96891234567
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="login.html" class="button" style="background: #10b981;">
+                🚀 فتح صفحة تسجيل الدخول الآن
+            </a>
+            <a href="LOGIN_README.md" class="button" style="background: #6b7280;">
+                📖 قراءة دليل الاستخدام
+            </a>
+        </div>
+
+        <div style="margin-top: 30px; font-size: 12px; opacity: 0.8;">
+            <p>تم تطوير هذه الصفحة خصيصاً لبنك الاسكان العماني </p>
+            <p>تاريخ الإنشاء: أكتوبر 2025/2026</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,675 @@
+/* تصميم صفحة تسجيل الدخول لبنك مسقط - ثيم ذهبي وأبيض */
+
+/* إعادة تعيين الأسلوب الأساسي */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* -- متغيرات الألوان: ثيم ذهبي مطفي وأبيض --
+  - الذهبي الأساسي: لون ذهبي هادئ وغير لامع.
+  - الذهبي الفاتح: لتدرجات الألوان والتأثيرات المضيئة.
+  - الذهبي الداكن: لتأثيرات التمرير (hover) والعناصر العميقة.
+  - اللون الثانوي: رمادي دافئ داكن ليخلق تبايناً أنيقاً مع الذهبي.
+  - درجات البيج/الرمادي الدافئ: بدلاً من الرمادي البارد، لخلفيات ونصوص متناسقة.
+*/
+:root {
+    --primary-color: #a98f58; /* ذهبي مطفي أساسي */
+    --primary-light: #d4c098; /* ذهبي فاتح */
+    --primary-dark: #8a7140; /* ذهبي داكن */
+    --secondary-color: #4a4a4a; /* رمادي دافئ داكن */
+    --accent-color: #c75454; /* أحمر هادئ للتحذيرات */
+    --success-color: #5a8b5a; /* أخضر هادئ للنجاح */
+    --warning-color: #f59e0b;
+    --error-color: #c75454; /* نفس لون التحذير */
+    --white: #ffffff;
+    --black: #1c1c1c;
+    --gray-50: #fdfcf9;   /* أبيض دافئ جداً */
+    --gray-100: #f7f4ed; /* بيج فاتح */
+    --gray-200: #e8e2d4;
+    --gray-300: #d1c9b8;
+    --gray-400: #a39a88;
+    --gray-500: #817866;
+    --gray-600: #5e5645;
+    --gray-700: #4a4332;
+    --gray-800: #3d3522; /* لون النص الأساسي - بني داكن */
+    --gray-900: #2b2518;
+}
+
+/* جسم الصفحة */
+body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* استخدام تدرج لوني ذهبي للخلفية */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+/* حاوية تسجيل الدخول الرئيسية */
+.login-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    z-index: 2;
+}
+
+/* خلفية متدرجة */
+.background-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    z-index: -1;
+}
+
+.background-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* تدرج لوني أبيض خفيف بدلاً من الأزرق */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* حاوية نموذج تسجيل الدخول */
+.login-form-container {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* قسم الشعار */
+.logo-section {
+    text-align: center;
+    padding: 40px 30px 20px;
+    /* استخدام التدرج الذهبي */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.bank-name {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bank-tagline {
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* نموذج تسجيل الدخول */
+.login-form {
+    padding: 30px;
+}
+
+/* مجموعة الحقول */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-700); /* استخدام الرمادي الدافئ */
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    right: 16px;
+    color: var(--gray-400); /* استخدام الرمادي الدافئ */
+    font-size: 18px;
+    z-index: 2;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 50px 16px 16px;
+    border: 2px solid var(--gray-200); /* استخدام البيج الفاتح */
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Cairo', sans-serif;
+    background: var(--white);
+    transition: all 0.3s ease;
+    direction: ltr;
+    text-align: left;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color); /* لون ذهبي عند التركيز */
+    /* ظل باللون الذهبي الخفيف */
+    box-shadow: 0 0 0 3px rgba(169, 143, 88, 0.15);
+    transform: translateY(-1px);
+}
+
+.form-input::placeholder {
+    color: var(--gray-400);
+    font-size: 14px;
+}
+
+.password-toggle {
+    position: absolute;
+    left: 16px;
+    background: none;
+    border: none;
+    color: var(--gray-400);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color); /* لون ذهبي عند التمرير */
+}
+
+/* رسائل الخطأ */
+.error-message {
+    color: var(--error-color); /* أحمر هادئ */
+    font-size: 12px;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.error-message::before {
+    content: '⚠';
+    font-size: 10px;
+}
+
+/* خيارات النموذج */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: var(--gray-600);
+    cursor: pointer;
+    gap: 8px;
+}
+
+.checkbox-container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color); /* لون ذهبي للـ checkbox */
+}
+
+.forgot-password {
+    color: var(--primary-color); /* لون ذهبي */
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: var(--primary-dark); /* ذهبي داكن */
+    text-decoration: underline;
+}
+
+/* زر تسجيل الدخول */
+.login-button {
+    width: 100%;
+    padding: 16px 24px;
+    /* تدرج لوني ذهبي للزر */
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    /* ظل باللون الذهبي */
+    box-shadow: 0 8px 20px rgba(138, 113, 64, 0.3);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.loading-icon {
+    display: none;
+}
+
+.login-button.loading .button-text {
+    display: none;
+}
+
+.login-button.loading .loading-icon {
+    display: block;
+}
+
+/* قسم إنشاء حساب جديد */
+.signup-section {
+    margin-top: 24px;
+}
+
+.signup-toggle-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.signup-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.signup-toggle-btn i {
+    font-size: 18px;
+}
+
+/* فاصل النموذج */
+.form-divider {
+    text-align: center;
+    margin: 24px 0;
+    position: relative;
+    color: var(--gray-500);
+    font-size: 14px;
+}
+
+.form-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--gray-200);
+    z-index: 1;
+}
+
+.form-divider span {
+    background: var(--white);
+    padding: 0 16px;
+    position: relative;
+    z-index: 2;
+}
+
+/* نموذج إنشاء الحساب */
+.signup-form {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gray-200);
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* زر إنشاء الحساب */
+.create-account-btn {
+    width: 100%;
+    padding: 16px 24px;
+    /* استخدام اللون الأخضر الهادئ */
+    background: linear-gradient(135deg, var(--success-color) 0%, #4a7a4a 100%);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.create-account-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.create-account-btn:hover::before {
+    left: 100%;
+}
+
+.create-account-btn:hover {
+    transform: translateY(-2px);
+    /* ظل باللون الأخضر */
+    box-shadow: 0 8px 20px rgba(90, 139, 90, 0.3);
+}
+
+.create-account-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.create-account-btn i {
+    font-size: 18px;
+}
+
+.create-account-btn.loading .btn-text {
+    display: none;
+}
+
+.create-account-btn.loading .loading-icon {
+    display: block !important;
+}
+
+/* زر العودة لتسجيل الدخول */
+.back-to-login-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background: transparent;
+    color: var(--gray-600);
+    border: 2px solid var(--gray-300);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Cairo', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.back-to-login-btn:hover {
+    background: var(--gray-100);
+    border-color: var(--gray-400);
+    color: var(--gray-700);
+}
+
+.back-to-login-btn i {
+    font-size: 14px;
+}
+
+/* قسم المعلومات */
+.info-section {
+    background: var(--gray-100); /* استخدام البيج الفاتح */
+    padding: 20px 30px;
+    border-top: 1px solid var(--gray-200);
+}
+
+.security-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--success-color); /* أخضر هادئ */
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.contact-info {
+    text-align: center;
+}
+
+.contact-info p {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin: 0;
+}
+
+/* رسالة خطأ منبثقة */
+.error-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--error-color); /* أحمر هادئ */
+    color: var(--white);
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(199, 84, 84, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+    max-width: calc(100% - 40px);
+}
+
+.error-toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.close-toast {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.close-toast:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* التصميم المتجاوب */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 10px;
+    }
+
+    .logo-section {
+        padding: 30px 20px 15px;
+    }
+
+    .bank-name {
+        font-size: 24px;
+    }
+
+    .login-form {
+        padding: 20px;
+    }
+
+    .form-input {
+        padding: 14px 45px 14px 14px;
+        font-size: 14px;
+    }
+
+    .login-button {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+
+    .error-toast {
+        font-size: 12px;
+        padding: 12px 16px;
+    }
+}
+
+@media (min-width: 768px) {
+    .login-container {
+        max-width: 450px;
+    }
+
+    .background-gradient::after {
+        content: '';
+        position: absolute;
+        top: 10%;
+        left: 10%;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+}
+
+/* تحسينات إضافية للمتصفحات الحديثة */
+@supports (backdrop-filter: blur(10px)) {
+    .login-form-container {
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.95); /* أكثر بياضاً */
+    }
+}
+
+/* الوضع الليلي (اختياري) - تم تعديله ليناسب الثيم الدافئ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --gray-50: #2b2518;
+        --gray-100: #3d3522;
+        --gray-200: #4a4332;
+        --white: #1c1c1c; /* خلفية داكنة دافئة */
+    }
+}
+
+/* رسوم متحركة للتحميل */
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: calc(200px + 100%) 0; }
+}
+
+.loading-shimmer {
+    background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* تحسين إمكانية الوصول */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* تركيز لوحة المفاتيح */
+.form-input:focus,
+.login-button:focus,
+.password-toggle:focus,
+.close-toast:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* نص بديل للأيقونات */
+.input-icon::after,
+.logo-icon::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - بنك الاسكان العماني </title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <!-- خلفية التطبيق -->
+        <div class="background-gradient"></div>
+
+        <!-- حاوية النموذج -->
+        <div class="login-form-container">
+            <!-- شعار البنك -->
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h1 class="bank-name">بنك الاسكان العماني </h1>
+                <p class="bank-tagline">الخدمات المصرفية الرقمية</p>
+            </div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form class="login-form" id="loginForm">
+                <!-- حقل البريد الإلكتروني -->
+                <div class="input-group">
+                    <label for="email" class="input-label">البريد الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="أدخل بريدك الإلكتروني"
+                            required
+                        >
+                    </div>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <!-- حقل كلمة المرور -->
+                <div class="input-group">
+                    <label for="password" class="input-label">كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            placeholder="أدخل كلمة المرور"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="passwordToggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+
+                <!-- خيارات إضافية -->
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span class="checkmark"></span>
+                        تذكرني
+                    </label>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+
+                <!-- زر تسجيل الدخول -->
+                <button type="submit" class="login-button" id="loginButton">
+                    <span class="button-text">تسجيل الدخول</span>
+                    <i class="fas fa-spinner fa-spin loading-icon" id="loadingIcon"></i>
+                </button>
+
+                <!-- رابط إنشاء حساب جديد -->
+                <div class="signup-section">
+                    <button class="signup-toggle-btn" id="signupToggleBtn">
+                        <i class="fas fa-user-plus"></i>
+                        <span>إنشاء حساب جديد</span>
+                    </button>
+                </div>
+
+                <!-- نموذج إنشاء الحساب (مخفي افتراضياً) -->
+                <div class="signup-form" id="signupForm" style="display: none;">
+                    <div class="form-divider">
+                        <span>أو</span>
+                    </div>
+
+                    <!-- حقل الاسم الأول -->
+                    <div class="input-group">
+                        <label for="firstName" class="input-label">الاسم الأول</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input
+                                type="text"
+                                id="firstName"
+                                name="firstName"
+                                class="form-input"
+                                placeholder="أدخل اسمك الأول"
+                                required
+                            >
+                        </div>
+                        <div class="error-message" id="firstNameError"></div>
+                    </div>
+
+                    <!-- حقل الاسم الأخير -->
+                    <div class="input-group">
+                        <label for="lastName" class="input-label">الاسم الأخير</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user input-icon"></i>
+                            <input
+                                type="text"
+                                id="lastName"
+                                name="lastName"
+                                class="form-input"
+                                placeholder="أدخل اسمك الأخير"
+                                required
+                            >
+                        </div>
+                        <div class="error-message" id="lastNameError"></div>
+                    </div>
+
+                    <!-- حقل رقم الهاتف -->
+                    <div class="input-group">
+                        <label for="phone" class="input-label">رقم الهاتف</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone input-icon"></i>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                class="form-input"
+                                placeholder="+968 12345678"
+                                required
+                            >
+                        </div>
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+
+                    <!-- زر إنشاء الحساب -->
+                    <button type="button" class="create-account-btn" id="createAccountBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span class="btn-text">إنشاء الحساب</span>
+                        <i class="fas fa-spinner fa-spin loading-icon" id="createLoadingIcon" style="display: none;"></i>
+                    </button>
+
+                    <!-- رابط العودة لتسجيل الدخول -->
+                    <button type="button" class="back-to-login-btn" id="backToLoginBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>العودة لتسجيل الدخول</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- معلومات إضافية -->
+            <div class="info-section">
+                <div class="security-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>محمي بتشفير SSL</span>
+                </div>
+                <div class="contact-info">
+                    <p>للحصول على المساعدة: <strong>24756666</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- رسالة خطأ عامة -->
+        <div class="error-toast" id="errorToast">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorMessage"></span>
+            <button class="close-toast" id="closeToast">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

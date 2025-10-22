@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشغيل الصفحة الرئيسية - بنك الاسكان العماني </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 32px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .description {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            text-align: left;
+            direction: ltr;
+        }
+
+        .button {
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            text-align: right;
+        }
+
+        .feature-list li {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .steps {
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-right: 4px solid #10b981;
+        }
+
+        .demo-data {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .data-section {
+            margin-bottom: 20px;
+        }
+
+        .data-title {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .data-item {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 الصفحة الرئيسية لبنك مسقط جاهزة!</h1>
+
+        <div class="description">
+            <h2>📋 وصف الصفحة</h2>
+            <p>صفحة رئيسية متكاملة ومتجاوبة تعرض جميع الخدمات المصرفية الأساسية لبنك مسقط مع تصميم احترافي وتجربة مستخدم ممتازة.</p>
+        </div>
+
+        <div class="instructions">
+            <h2>🚀 كيفية تشغيل الصفحة</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <h3>الطريقة الأولى: الفتح المباشر</h3>
+                    <p>انقر نقراً مزدوجاً على ملف <code>dashboard.html</code> لفتحه مباشرة في المتصفح</p>
+                </div>
+
+                <div class="step">
+                    <h3>الطريقة الثانية: خادم محلي</h3>
+                    <p>افتح الطرفية وشغل الأمر التالي:</p>
+                    <div class="code">python3 -m http.server 8000</div>
+                    <p>ثم اذهب إلى: <a href="http://localhost:8000/dashboard.html" class="button">فتح الصفحة الرئيسية</a></p>
+                </div>
+
+                <div class="step">
+                    <h3>الطريقة الثالثة: Node.js</h3>
+                    <p>إذا كان لديك Node.js مثبت:</p>
+                    <div class="code">npx http-server -p 8000</div>
+                    <p>ثم اذهب إلى: <a href="http://localhost:8000/dashboard.html" class="button">فتح الصفحة الرئيسية</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-title">🏦 نظرة عامة على الحسابات</div>
+                <ul class="feature-list">
+                    <li>عرض الحسابات الرئيسية مع الأرصدة</li>
+                    <li>بطاقات تفاعلية ملونة حسب نوع الحساب</li>
+                    <li>أزرار سريعة للإيداع والسحب</li>
+                    <li>إخفاء أرقام الحسابات جزئياً للأمان</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-title">⚡ الخدمات السريعة</div>
+                <ul class="feature-list">
+                    <li>تحويل الأموال بين الحسابات</li>
+                    <li>دفع الفواتير والخدمات</li>
+                    <li>إدارة البطاقات المصرفية</li>
+                    <li>العثور على الفروع والصراف الآلي</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-title">📊 المعاملات والإشعارات</div>
+                <ul class="feature-list">
+                    <li>سجل المعاملات الأخيرة</li>
+                    <li>إشعارات مهمة من البنك</li>
+                    <li>إحصائيات شهرية تفاعلية</li>
+                    <li>تنبيهات الأمان والعروض</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-title">🎨 التصميم والتفاعل</div>
+                <ul class="feature-list">
+                    <li>تصميم متجاوب لجميع الأجهزة</li>
+                    <li>رسوم متحركة سلسة وجذابة</li>
+                    <li>شريط تنقل جانبي قابل للإخفاء</li>
+                    <li>شريط تنقل سفلي للهواتف</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-data">
+            <h2>🧪 بيانات تجريبية متوفرة</h2>
+
+            <div class="data-section">
+                <div class="data-title">الحسابات التجريبية:</div>
+                <div class="data-item">• حساب توفير: 15,000.50 ر.ع (****5678)</div>
+                <div class="data-item">• حساب جاري: 8,750.25 ر.ع (****4321)</div>
+            </div>
+
+            <div class="data-section">
+                <div class="data-title">المعاملات الأخيرة:</div>
+                <div class="data-item">• إيداع نقدي: +500.00 ر.ع (اليوم)</div>
+                <div class="data-item">• سحب نقدي: -200.00 ر.ع (أمس)</div>
+                <div class="data-item">• تحويل داخلي: -150.00 ر.ع (أمس)</div>
+            </div>
+
+            <div class="data-section">
+                <div class="data-title">الإحصائيات الشهرية:</div>
+                <div class="data-item">• إجمالي الإيداع: 2,450 ر.ع</div>
+                <div class="data-item">• إجمالي السحب: 1,800 ر.ع</div>
+                <div class="data-item">• عدد المعاملات: 12</div>
+                <div class="data-item">• نقاط المكافآت: 156</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>🎯 كيفية تجربة الميزات</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <h3>تجربة الحسابات:</h3>
+                    <p>انقر على أزرار "إيداع" أو "سحب" في بطاقات الحسابات لتجربة النافذة المنبثقة</p>
+                </div>
+
+                <div class="step">
+                    <h3>تجربة الخدمات السريعة:</h3>
+                    <p>انقر على أي من بطاقات الخدمات السريعة لتجربة التفاعل</p>
+                </div>
+
+                <div class="step">
+                    <h3>تجربة التنقل:</h3>
+                    <p>انقر على أيقونة القائمة ☰ لإظهار/إخفاء الشريط الجانبي</p>
+                </div>
+
+                <div class="step">
+                    <h3>تجربة الإشعارات:</h3>
+                    <p>انقر على أيقونة الجرس 🔔 لرؤية الإشعارات المنبثقة</p>
+                </div>
+
+                <div class="step">
+                    <h3>تجربة القائمة الشخصية:</h3>
+                    <p>انقر على اسم المستخدم لرؤية القائمة المنسدلة</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="dashboard.html" class="button" style="background: #10b981;">
+                🚀 فتح الصفحة الرئيسية الآن
+            </a>
+            <a href="login.html" class="button" style="background: #6b7280;">
+                🔐 العودة لصفحة تسجيل الدخول
+            </a>
+        </div>
+
+        <div style="margin-top: 30px; font-size: 12px; opacity: 0.8;">
+            <p>تم تطوير هذه الصفحة خصيصاً لبنك مسقط</p>
+            <p>تاريخ الإنشاء: أكتوبر 2024</p>
+            <p>التقنيات: HTML5, CSS3, JavaScript ES6+</p>
+        </div>
+    </div>
+</body>
+</html>
